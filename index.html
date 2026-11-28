@@ -49,6 +49,7 @@
   .count { flex:none; background:#fff; border-radius:999px; padding:6px 11px; font-weight:800; font-size:14px;
            display:flex; align-items:center; gap:4px; box-shadow:0 1px 4px rgba(31,43,107,.12); }
   a.go { flex:none; padding:8px 18px; font-size:14px; }
+    #surprise { position:absolute; right:14px; bottom:14px; border:0; border-radius:999px; padding:8px 14px; font-family:inherit; font-weight:800; font-size:14px; background:#fff; color:var(--ink); cursor:pointer; box-shadow:0 2px 6px rgba(31,43,107,.2); }
   footer { height:32px; flex:none; padding:0 18px; display:flex; align-items:center; font-style:italic; font-size:12px; opacity:.8; }
 </style>
 </head>
@@ -89,6 +90,7 @@
   const PERSON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#1F2B6B"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-5.5 4.5-9 10-9s10 3.5 10 9z"/></svg>';
   let updatedAt = Date.now();
   let failed = false;
+    let current = [];
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -132,7 +134,7 @@
 
   function refresh() {
     loadRooms()
-      .then(rooms => { render(rooms); updatedAt = Date.now(); failed = false; tick(); })
+    .then(rooms => { current = rooms; render(rooms); updatedAt = Date.now(); failed = false; tick(); })
       .catch(() => { failed = true; tick(); });
   }
 
@@ -144,6 +146,21 @@
   }
 
   document.getElementById("refresh").addEventListener("click", refresh);
+    const sb = document.createElement("button");
+  sb.id = "surprise";
+  sb.textContent = "Surprise me";
+  document.querySelector("header").appendChild(sb);
+  sb.addEventListener("click", () => {
+    const busy = current.filter(r => r.count > 0);
+    const pool = busy.length ? busy : current;
+    if (!pool.length) return;
+    const r = pool[Math.floor(Math.random() * pool.length)];
+    const a = document.createElement("a");
+    a.href = "secondlife://" + encodeURIComponent(r.sim) + "/" + (Number(r.x) || 128) + "/" + (Number(r.y) || 128) + "/" + (Number(r.z) || 25);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
   setInterval(tick, 1000);
   refresh();
 </script>
