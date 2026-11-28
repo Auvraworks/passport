@@ -13,9 +13,9 @@
   html, body { margin:0; background:#DDE6F7; }
   .app { width:512px; height:512px; overflow:hidden; display:flex; flex-direction:column;
          font-family:'Nunito',Arial,sans-serif; color:var(--ink);
-         background:linear-gradient(180deg,#EDF3FF 0%,#F5F8FF 50%,#E9FAF7 100%); }
+         background:linear-gradient(180deg,#F5F1FF 0%,#F4F8FF 50%,#EDFBFA 100%); }
   header { height:92px; flex:none; display:flex; align-items:center; gap:12px; padding:0 18px; position:relative;
-           background:linear-gradient(100deg,#4F7CF0 0%,#79C8F8 60%,#63D6CA 100%); color:var(--ink); }
+           background:linear-gradient(100deg,#B39BF7 0%,#7FA2F5 50%,#7BDCD8 100%); color:var(--ink); }
   .badge { width:66px; height:66px; border-radius:50%; background:#fff; display:grid; place-items:center; flex:none;
            box-shadow:0 3px 10px rgba(31,43,107,.25); }
   .badge svg { width:56px; height:56px; display:block; }
@@ -41,7 +41,7 @@
   .titleline { display:flex; align-items:center; gap:6px; min-width:0; }
   .titleline .name { min-width:0; }
   .mat { flex:none; font-size:11px; font-weight:800; line-height:1; padding:3px 7px; border-radius:999px; color:var(--ink); }
-  .mat-G { background:#CFF3EE; }
+  .mat-G { background:#E6EDFF; }
   .mat-M { background:#FFE3A8; }
   .mat-A { background:#FFC2AC; }
   .desc { font-size:14px; margin-top:3px; opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -57,8 +57,8 @@
   <header>
     <div style="flex:none;width:58px;height:72px;display:grid;place-items:center">
       <svg viewBox="-350 -440 700 910" style="width:55px;height:71px;filter:drop-shadow(0 3px 5px rgba(31,43,107,.25))"><defs>
-<linearGradient id="pq-body" gradientUnits="userSpaceOnUse" x1="-300" y1="-390" x2="300" y2="430"><stop offset="0" stop-color="#3F6DEA"/><stop offset=".5" stop-color="#6FB6F6"/><stop offset="1" stop-color="#63D6CA"/></linearGradient>
-<linearGradient id="pq-orb" gradientUnits="userSpaceOnUse" x1="-170" y1="-260" x2="170" y2="80"><stop offset="0" stop-color="#86ABFF"/><stop offset=".5" stop-color="#8FD2FA"/><stop offset="1" stop-color="#95ECDF"/></linearGradient>
+<linearGradient id="pq-body" gradientUnits="userSpaceOnUse" x1="-300" y1="-390" x2="300" y2="430"><stop offset="0" stop-color="#9C84F4"/><stop offset=".5" stop-color="#6F96F3"/><stop offset="1" stop-color="#6FD6D6"/></linearGradient>
+<linearGradient id="pq-orb" gradientUnits="userSpaceOnUse" x1="-170" y1="-260" x2="170" y2="80"><stop offset="0" stop-color="#C9BDFF"/><stop offset=".5" stop-color="#B7CBFF"/><stop offset="1" stop-color="#B3EDEC"/></linearGradient>
 <linearGradient id="pq-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".15"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".6"/></linearGradient>
 <radialGradient id="pq-hl"><stop offset="0" stop-color="#FFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFF" stop-opacity=".1"/></radialGradient>
 <linearGradient id="pq-star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF986E"/><stop offset="1" stop-color="#FFB894"/></linearGradient>
@@ -84,7 +84,7 @@
   const SUPABASE_URL = "https://dlcaafqwxbendgksxbae.supabase.co";   // <<< CHANGE (same as your counter script)
   const API_KEY = "sb_publishable__gF9D8Uf51a75w6rbryw6A_x_Wr0PqF";                    // <<< CHANGE (same as your counter script)
   const STALE_MINUTES = 10;   // a room that hasn't reported in this long shows 0 people
-  const DEFAULT_THUMB = "linear-gradient(135deg,#4F7CF0,#79C8F8 55%,#63D6CA)";
+  const DEFAULT_THUMB = "linear-gradient(135deg,#B39BF7,#7FA2F5 50%,#7BDCD8)";
 
   const PERSON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#1F2B6B"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-5.5 4.5-9 10-9s10 3.5 10 9z"/></svg>';
   let updatedAt = Date.now();
