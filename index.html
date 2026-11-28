@@ -51,6 +51,14 @@
   a.go { flex:none; padding:8px 18px; font-size:14px; }
     #surprise { position:absolute; right:14px; bottom:14px; border:0; border-radius:999px; padding:8px 14px; font-family:inherit; font-weight:800; font-size:14px; background:#fff; color:var(--ink); cursor:pointer; box-shadow:0 2px 6px rgba(31,43,107,.2); }
   footer { height:32px; flex:none; padding:0 18px; display:flex; align-items:center; font-style:italic; font-size:12px; opacity:.8; }
+    .dark { transition:background .15s, transform .15s; }
+  .dark:hover { background:#3A4BB0; transform:translateY(-1px); }
+  .dark:active { transform:scale(.97); }
+  #surprise { transition:background .15s, transform .15s; }
+  #surprise:hover { background:#F2EEFF; transform:translateY(-1px); }
+  .row { transition:box-shadow .15s, background .15s; }
+  .row:hover { background:rgba(255,255,255,.97); box-shadow:0 4px 12px rgba(31,43,107,.18); }
+  a.close:hover { opacity:.6; }
 </style>
 </head>
 <body>
