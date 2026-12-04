@@ -59,6 +59,8 @@
   .row { transition:box-shadow .15s, background .15s; }
   .row:hover { background:rgba(255,255,255,.97); box-shadow:0 4px 12px rgba(31,43,107,.18); }
   a.close:hover { opacity:.6; }
+    .app { position:relative; }
+  #more { position:absolute; right:18px; bottom:8px; font-size:12px; font-weight:800; color:var(--ink); text-decoration:none; }
 </style>
 </head>
 <body>
@@ -154,6 +156,12 @@
   }
 
   document.getElementById("refresh").addEventListener("click", refresh);
+    const more = document.createElement("a");
+  more.id = "more";
+  more.href = "https://marketplace.secondlife.com/stores/274826";
+  more.target = "_blank";
+  more.textContent = "More from Auvra \u2192";
+  document.querySelector(".app").appendChild(more);
     const sb = document.createElement("button");
   sb.id = "surprise";
   sb.textContent = "Surprise me";
