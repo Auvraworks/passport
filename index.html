@@ -61,6 +61,7 @@
   a.close:hover { opacity:.6; }
     .app { position:relative; }
   #more { position:absolute; right:18px; bottom:8px; font-size:12px; font-weight:800; color:var(--ink); text-decoration:none; }
+    .size { flex:none; background:rgba(255,255,255,.9); border:1px solid rgba(31,43,107,.18); border-radius:999px; padding:5px 10px; font-size:12px; font-weight:800; }
 </style>
 </head>
 <body>
@@ -125,20 +126,20 @@
            const mat = ["G","M","A"].includes(r.maturity) ? r.maturity : "G";
       return '<div class="row">' + thumb +
         '<div class="info"><div class="titleline"><div class="name">' + esc(r.name) + '</div><span class="mat mat-' + mat + '">' + mat + '</span></div><div class="desc">' + esc(r.description) + '</div>' +
-        '<div class="actions"><div class="count">' + PERSON + esc(r.count) + '</div>' +
+                '<div class="actions"><div class="count">' + PERSON + esc(r.count) + '</div>' + (r.size ? '<div class="size">' + esc(r.size) + '</div>' : '') +
         '<a class="go dark" href="' + link + '">Go &rarr;</a></div></div></div>';
     }).join("");
   }
 
   function loadRooms() {
     const url = SUPABASE_URL + "/rest/v1/listings" +
-            "?select=name,description,photo_url,sim_name,pos_x,pos_y,pos_z,avatar_count,last_seen,maturity&active=eq.true";
+            "?select=name,description,photo_url,sim_name,pos_x,pos_y,pos_z,avatar_count,last_seen,maturity,size_label&active=eq.true";
     return fetch(url, { headers: { apikey: API_KEY } })
       .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(rows => rows.map(r => {
         const fresh = r.last_seen && (Date.now() - new Date(r.last_seen).getTime()) < STALE_MINUTES * 60000;
-        return { name: r.name, description: r.description || "", count: fresh ? r.avatar_count : 0,
-               sim: r.sim_name, x: r.pos_x, y: r.pos_y, z: r.pos_z, photo: r.photo_url || "", maturity: r.maturity || "G" };
+                return { name: r.name, description: r.description || "", count: fresh ? r.avatar_count : 0,
+                 sim: r.sim_name, x: r.pos_x, y: r.pos_y, z: r.pos_z, photo: r.photo_url || "", maturity: r.maturity || "G", size: r.size_label || "" };
       }));
   }
 
