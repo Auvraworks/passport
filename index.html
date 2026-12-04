@@ -61,7 +61,7 @@
   a.close:hover { opacity:.6; }
     .app { position:relative; }
   #more { position:absolute; right:18px; bottom:8px; font-size:12px; font-weight:800; color:var(--ink); text-decoration:none; }
-    .size { flex:none; background:rgba(255,255,255,.9); border:1px solid rgba(31,43,107,.18); border-radius:999px; padding:5px 10px; font-size:12px; font-weight:800; }
+      .mat-size { background:rgba(255,255,255,.9); box-shadow:inset 0 0 0 1px rgba(31,43,107,.2); }
 </style>
 </head>
 <body>
@@ -125,8 +125,8 @@
         : '<div class="thumb" style="background:' + DEFAULT_THUMB + '"></div>';
            const mat = ["G","M","A"].includes(r.maturity) ? r.maturity : "G";
       return '<div class="row">' + thumb +
-        '<div class="info"><div class="titleline"><div class="name">' + esc(r.name) + '</div><span class="mat mat-' + mat + '">' + mat + '</span></div><div class="desc">' + esc(r.description) + '</div>' +
-                '<div class="actions"><div class="count">' + PERSON + esc(r.count) + '</div>' + (r.size ? '<div class="size">' + esc(r.size) + '</div>' : '') +
+                '<div class="info"><div class="titleline"><div class="name">' + esc(r.name) + '</div><span class="mat mat-' + mat + '">' + mat + '</span>' + (r.size ? '<span class="mat mat-size">' + esc(r.size) + '</span>' : '') + '</div><div class="desc">' + esc(r.description) + '</div>' +
+        '<div class="actions"><div class="count">' + PERSON + esc(r.count) + '</div>' +
         '<a class="go dark" href="' + link + '">Go &rarr;</a></div></div></div>';
     }).join("");
   }
