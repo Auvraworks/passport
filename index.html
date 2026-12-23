@@ -172,11 +172,15 @@
   sb.id = "surprise";
   sb.textContent = "Surprise me";
   document.querySelector("header").appendChild(sb);
+    let lastPick = "";
   sb.addEventListener("click", () => {
-    const busy = current.filter(r => r.count > 0);
-    const pool = busy.length ? busy : current;
+    const others = current.filter(r => r.name !== lastPick);
+    const base = others.length ? others : current;
+    const busy = base.filter(r => r.count > 0);
+    const pool = busy.length ? busy : base;
     if (!pool.length) return;
     const r = pool[Math.floor(Math.random() * pool.length)];
+    lastPick = r.name;
     const a = document.createElement("a");
     a.href = "secondlife://" + encodeURIComponent(r.sim) + "/" + (Number(r.x) || 128) + "/" + (Number(r.y) || 128) + "/" + (Number(r.z) || 25);
     document.body.appendChild(a);
